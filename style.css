@@ -1,0 +1,136 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap");
+
+:root {
+  --main: #4f46e5;
+  --main-dark: #4338ca;
+  --bg: #eef1f8;
+  --text: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+}
+
+body {
+  background: var(--bg);
+  font-family: "Cairo", "Tahoma", sans-serif;
+  color: var(--text);
+}
+
+h1 {
+  font-weight: 700;
+  color: var(--main-dark);
+  text-align: center;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem !important;
+  border-bottom: 3px solid var(--main);
+}
+
+.card {
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(30, 41, 59, 0.08);
+}
+
+.card h2 {
+  font-weight: 600;
+  color: var(--main-dark);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.form-control {
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+}
+
+.form-control:focus {
+  border-color: var(--main);
+  box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.15);
+}
+
+#addBtn {
+  background: var(--main);
+  border-color: var(--main);
+  border-radius: 10px;
+  padding: 0.6rem 1.4rem;
+  font-weight: 600;
+}
+
+#addBtn:hover {
+  background: var(--main-dark);
+  border-color: var(--main-dark);
+}
+
+#mercyBtn {
+  border: 1.5px solid var(--main);
+  color: var(--main);
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.6rem 1.4rem;
+  font-weight: 600;
+}
+
+#mercyBtn:hover {
+  background: var(--main);
+  color: #fff;
+}
+
+#errorBox {
+  border: 0;
+  border-right: 5px solid #dc2626;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+#studentsBox {
+  counter-reset: student;
+}
+
+.student-item {
+  counter-increment: student;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.student-item::before {
+  content: counter(student);
+  min-width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: var(--main-dark);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.student-item:last-child {
+  border-bottom: 0;
+}
+
+.report-name {
+  display: inline-block;
+  background: #e0e7ff;
+  color: var(--main-dark);
+  border-radius: 8px;
+  padding: 0.2rem 0.7rem;
+  margin: 0.2rem;
+  font-weight: 600;
+}
+
+@media (max-width: 576px) {
+  .card { border-radius: 12px; }
+  #addBtn, #mercyBtn { flex: 1 1 100%; }
+}
